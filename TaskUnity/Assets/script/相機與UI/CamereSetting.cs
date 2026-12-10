@@ -10,9 +10,9 @@ public class CamereSetting : MonoBehaviour
     float baseOrthoSize;
     float baseAspect;
 
-    [Header("基準設計解析度")]
-    public float referenceWidth;
-    public float referenceHeight;
+    [Header("基準解析度")]
+    [SerializeField] private float referenceWidth;
+    [SerializeField] private float referenceHeight;
 
     void Start()
     {
