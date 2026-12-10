@@ -2,15 +2,22 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using System;
 
-public class PropSlot : MonoBehaviour
+public class PropSlot : MonoBehaviour,IBeginDragHandler, IDragHandler, IEndDragHandler
 {
+
    [Header("Slot元件")]
     public Image icon;
     public Text nameText;
 
     private PropData currentData;
 
+    //廣播事件
+    public static event Action<PropData> OnPropBeginDrag;
+    public static event Action<PointerEventData> OnPropDrag;
+    public static event Action<PointerEventData> OnPropEndDrag;
     public void Setup(PropData data)
     {
         currentData = data;
@@ -20,9 +27,20 @@ public class PropSlot : MonoBehaviour
         
     }
 
-    public GameObject GetPropPrefab()
+    public void OnBeginDrag(PointerEventData eventData)
     {
-        return currentData != null ? currentData.PropPrefab : null;
+        if (currentData != null)
+            OnPropBeginDrag?.Invoke(currentData);
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        OnPropDrag?.Invoke(eventData);
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        OnPropEndDrag?.Invoke(eventData);
     }
 
 }

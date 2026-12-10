@@ -355,6 +355,7 @@
 -r:"Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.ref.dll"
 -r:"Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.ref.dll"
 "Assets/script/Prop/PropData.cs"
+"Assets/script/Prop/PropManager.cs"
 "Assets/script/Prop/PropSlot.cs"
 "Assets/script/相機與UI/CamereSetting.cs"
 "Assets/script/相機與UI/CreatMenuManager.cs"
