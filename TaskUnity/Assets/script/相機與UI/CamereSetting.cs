@@ -4,11 +4,10 @@ using UnityEngine;
 
 public class CamereSetting : MonoBehaviour
 {
-    Camera cam;
-    float baseVertical;
-    float baseHorizontal;
-    float baseOrthoSize;
-    float baseAspect;
+    private Camera mainCamera;
+    private float baseVertical;
+    private float baseHorizontal;
+    private float baseAspect;
 
     [Header("基準解析度")]
     [SerializeField] private float referenceWidth;
@@ -16,10 +15,10 @@ public class CamereSetting : MonoBehaviour
 
     void Start()
     {
-        cam = GetComponent<Camera>();
+        mainCamera = GetComponent<Camera>();
         baseAspect = referenceWidth / referenceHeight;
 
-        baseVertical = cam.fieldOfView;//紀錄垂直視野
+        baseVertical = mainCamera.fieldOfView;//紀錄垂直視野
         baseHorizontal = Camera.VerticalToHorizontalFieldOfView(baseVertical, baseAspect);//紀錄水平視野
     }
 
@@ -30,15 +29,15 @@ public class CamereSetting : MonoBehaviour
 
         float currentAspect = (float)Screen.width / Screen.height;
 
-       
-            if (currentAspect >= baseAspect)
-            {
-                cam.fieldOfView = baseVertical;
-            }
-            else
-            {
-                cam.fieldOfView = Camera.HorizontalToVerticalFieldOfView(baseHorizontal, currentAspect);
-            }
-        
+
+        if (currentAspect >= baseAspect)
+        {
+            mainCamera.fieldOfView = baseVertical;
+        }
+        else
+        {
+            mainCamera.fieldOfView = Camera.HorizontalToVerticalFieldOfView(baseHorizontal, currentAspect);
+        }
+
     }
 }

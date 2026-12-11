@@ -8,22 +8,23 @@ public class CreatMenuManager : MonoBehaviour
     [Header("選單相關")]
     [SerializeField] private Animator animator;
     [SerializeField] private GameObject menu;
-    bool CreatOpen = false;
-    Coroutine closeCoroutine;
+    private bool CreatOpen = false;
+    private Coroutine closeCoroutine;
     public GameObject openButton;
     public GameObject closeButton;
 
     [Header("Slot生成相關")]
     [SerializeField] private PropSlot slotPrefab; //空solt
     [SerializeField] private Transform slotGUI;
-    List<PropData> propList = new List<PropData>();
+    private List<PropData> propList = new List<PropData>();
 
+    #region 監聽拖曳物件並開關選單
     private void OnEnable()
     {
         PropSlot.OnPropBeginDrag += HandleBeginDrag;
         PropSlot.OnPropEndDrag += HandleEndDrag;
+        ClickManager.PropSelected += PropSelected;
     }
-    #region 監聽拖曳物件並開關選單
     private void OnDisable()
     {
         PropSlot.OnPropBeginDrag -= HandleBeginDrag;
@@ -36,6 +37,7 @@ public class CreatMenuManager : MonoBehaviour
     }
     private void HandleBeginDrag(PropData data) => CloseMenu();
     private void HandleEndDrag(PointerEventData eventData) => OpenMenu();
+    private void PropSelected(PlacedProp placedProp) => CloseMenu();
     #endregion
 
     #region 開啟/關閉選單
@@ -58,17 +60,8 @@ public class CreatMenuManager : MonoBehaviour
     }
     void MenuDelay()
     {
-        if (!CreatOpen)
-        {
-            closeButton.SetActive(false);
-            openButton.SetActive(true);
-        }
-        else
-        {
-            closeButton.SetActive(true);
-            openButton.SetActive(false);
-        }
-
+        closeButton.SetActive(CreatOpen);
+        openButton.SetActive(!CreatOpen);
     }
     #endregion
 

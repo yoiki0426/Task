@@ -20,7 +20,7 @@ public class PropManager : MonoBehaviour
     [Header("曲面防抖動設定")]
     [SerializeField] private float sampleRadius = 0.5f;      // 取樣範圍半徑（越大越能忽略小起伏）
     [SerializeField] private float rotateSmoothSpeed = 10f;  // 旋轉平滑速度
-    [SerializeField] private float moveSmoothSpeed = 10f;  //拖曳時移動的平滑，越小
+    [SerializeField] private float moveSmoothSpeed = 10f;  //拖曳時移動的平滑，越小越慢
     private Vector3 targetHoverPos;
     private Quaternion targetRotation = Quaternion.identity;
 
