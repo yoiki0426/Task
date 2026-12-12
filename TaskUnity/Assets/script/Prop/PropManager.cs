@@ -28,6 +28,10 @@ public class PropManager : MonoBehaviour
     [SerializeField] private LineRenderer DropLine;
     [SerializeField] private Transform DropPoint;
 
+    [Header("掉落設定")]
+    [SerializeField]
+    private float DropTime = 0.18f;
+
     private void Awake()
     {
         if (mainCamera == null) mainCamera = Camera.main;
@@ -82,6 +86,11 @@ public class PropManager : MonoBehaviour
 
     private void HandleDrag(PointerEventData eventData)
     {
+        if (EventSystem.current.IsPointerOverGameObject())
+        {
+            isValidPlacement = false;
+            return;
+        }
         if (previewObject == null) return;
 
         Ray ray = mainCamera.ScreenPointToRay(eventData.position); //把滑鼠轉換成射線
@@ -117,9 +126,9 @@ public class PropManager : MonoBehaviour
 
         if (isValidPlacement)
         {
-            previewObject.transform.position = targetPosition;  //把物件放到指定位置上
-            previewObject.transform.rotation = Quaternion.FromToRotation(Vector3.up, targetNormal);
-            SetCollidersEnabled(previewObject, true);  //把物件的collider再打開
+            Quaternion targetRotation = Quaternion.FromToRotation(Vector3.up, targetNormal);
+
+            StartCoroutine(DropPropAnimation(previewObject, targetPosition, targetRotation));
         }
         else
         {
@@ -167,6 +176,34 @@ public class PropManager : MonoBehaviour
         }
 
         return (sumNormal / hitCount).normalized;
+    }
+
+    private IEnumerator DropPropAnimation(GameObject prop, Vector3 endPos, Quaternion endRot)
+    {
+        Vector3 startPos = prop.transform.position;
+        Quaternion startRot = prop.transform.rotation;
+        float elapsed = 0f;
+
+        while (elapsed < DropTime)
+        {
+            if (prop == null) yield break; 
+
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / DropTime);
+            float gravityT = t * t; 
+
+            prop.transform.position = Vector3.Lerp(startPos, endPos, gravityT);
+            prop.transform.rotation = Quaternion.Slerp(startRot, endRot, t);
+
+            yield return null;
+        }
+        
+        if (prop != null)
+        {
+            prop.transform.position = endPos;
+            prop.transform.rotation = endRot;
+            SetCollidersEnabled(prop, true);
+        }
     }
 
     private void UpdateDropLine()
