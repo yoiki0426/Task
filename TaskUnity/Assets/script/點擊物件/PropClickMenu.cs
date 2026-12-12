@@ -11,7 +11,7 @@ public class PropClickMenu : MonoBehaviour
     [SerializeField] private CanvasGroup canvasGroup;
 
     [Header("顯示位置設定")]
-    [SerializeField] private float horizontalSet = 100f;// 左右偏移量
+    [SerializeField] private float horizontalSet = 75f;// 左右偏移量
 
     private PlacedProp placedProp;
 

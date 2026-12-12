@@ -12,7 +12,7 @@ public class PropManager : MonoBehaviour
 
     private PropData currentPropData;
     private GameObject previewObject;
-    private bool isValidPlacement = false;  //是否能放置道具
+    [SerializeField] private bool isValidPlacement = false;  //是否能放置道具
     private Vector3 targetPosition;
     private Vector3 targetNormal = Vector3.up;
     private float lastHoverY; // 記錄最後一次的懸浮高度
@@ -23,6 +23,10 @@ public class PropManager : MonoBehaviour
     [SerializeField] private float moveSmoothSpeed = 10f;  //拖曳時移動的平滑，越小越慢
     private Vector3 targetHoverPos;
     private Quaternion targetRotation = Quaternion.identity;
+
+    [Header("指引線設定")]
+    [SerializeField] private LineRenderer DropLine;
+    [SerializeField] private Transform DropPoint;
 
     private void Awake()
     {
@@ -60,6 +64,7 @@ public class PropManager : MonoBehaviour
             Time.deltaTime * rotateSmoothSpeed
         ); // 旋轉平滑
 
+        UpdateDropLine();
     }
 
     private void HandleBeginDrag(PropData data)
@@ -125,6 +130,8 @@ public class PropManager : MonoBehaviour
         previewObject = null;
         currentPropData = null;
         isValidPlacement = false;
+        DropLine.enabled = false;
+        DropPoint.gameObject.SetActive(false);
     }
 
     private void SetCollidersEnabled(GameObject obj, bool state)
@@ -160,6 +167,29 @@ public class PropManager : MonoBehaviour
         }
 
         return (sumNormal / hitCount).normalized;
+    }
+
+    private void UpdateDropLine()
+    {
+        if (DropLine == null) return;
+      //  DropLine.enabled = true;
+        DropLine.enabled = isValidPlacement;
+
+        if (isValidPlacement)
+        {
+            DropLine.SetPosition(0, previewObject.transform.position);
+            DropLine.SetPosition(1, targetPosition);
+        }
+
+        if (DropPoint != null)
+        {
+            DropPoint.gameObject.SetActive(isValidPlacement);
+            if (isValidPlacement)
+            {
+                DropPoint.position = targetPosition + targetNormal * 0.07f;
+                DropPoint.rotation = Quaternion.FromToRotation(Vector3.up, targetNormal);
+            }
+        }
     }
 }
 
